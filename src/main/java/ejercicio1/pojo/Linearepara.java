@@ -49,4 +49,14 @@ public class Linearepara {
     public void setMinutos(Integer minutos) {
         this.minutos = minutos;
     }
+
+    @Override
+    public String toString() {
+        return "Linearepara{" +
+                "pklinea=" + pklinea +
+                ", fkrepara=" + fkrepara +
+                ", fkservicio=" + fkservicio +
+                ", minutos=" + minutos +
+                '}';
+    }
 }

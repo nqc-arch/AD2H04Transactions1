@@ -2,13 +2,15 @@ package ejercicio1;
 
 import ejercicio1.pojo.*;
 
+import javax.xml.transform.Result;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.Scanner;
 
 public class CRUDop {
 
-    private static Conexion conexion = new Conexion("reparaciones" , "repara", "repara-123");
+    private static Conexion conexion = new Conexion("reparaciones", "repara", "repara-123");
 
     public static Conexion getConexion() {
         return conexion;
@@ -22,34 +24,35 @@ public class CRUDop {
      * Search for a customer by using the id given as paremeter
      *
      * @param pkCliente
-     * @return  Cliente object whose id is the given as parameter
-     *          NULL if no such customer exists
+     * @return Cliente object whose id is the given as parameter
+     * NULL if no such customer exists
      */
-    public Cliente buscaCliente(int pkCliente){
+    public Cliente buscaCliente(int pkCliente) {
         Connection conn = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
             ps = conn.prepareStatement("SELECT * FROM Cliente WHERE pkCliente = ?");
             ps.setInt(1, pkCliente);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Cliente c = new Cliente();
                 c.setNombre(rs.getString("nombre"));
                 c.setPkcliente(rs.getInt("pkcliente"));
+                return c;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         } finally {
-            try{
-                if(conn != null){
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
-                if(rs != null){
+                if (rs != null) {
                     rs.close();
                 }
             } catch (SQLException e) {
@@ -64,19 +67,19 @@ public class CRUDop {
      * Search for a Servicio by usin the id given as parameter
      *
      * @param pkservicio
-     * @return  Servicio whose id is given as parameter
-     *          NULL if no such object is found
+     * @return Servicio whose id is given as parameter
+     * NULL if no such object is found
      */
-    public Servicio buscaServicio(int pkservicio){
+    public Servicio buscaServicio(int pkservicio) {
         Connection conn = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
             ps = conn.prepareStatement("Select * from servicio where pkservicio=?");
             ps.setInt(1, pkservicio);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Servicio s = new Servicio();
                 s.setNombre(rs.getString("nombre"));
                 s.setPkservicio(rs.getInt("pkservicio"));
@@ -86,17 +89,18 @@ public class CRUDop {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         } finally {
-            try{
-                if(conn != null){
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
-                if (rs != null){
+                if (rs != null) {
                     rs.close();
                 }
-            } catch (SQLException e) {}
+            } catch (SQLException e) {
+            }
         }
         System.out.println("Servicio no encontrado: " + pkservicio);
         return null;
@@ -107,35 +111,36 @@ public class CRUDop {
      * given as paramenter
      *
      * @param pkaparato
-     * @return  Aparato object whose pk is given as parameter
-     *          NULL if no such object is found
+     * @return Aparato object whose pk is given as parameter
+     * NULL if no such object is found
      */
-    public Aparato buscaAparato(int pkaparato){
+    public Aparato buscaAparato(int pkaparato) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection conn = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
             ps = conn.prepareStatement("Select * from aparato where pkaparato = ?");
+            ps.setInt(1, pkaparato);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Aparato a = new Aparato();
                 a.setPkaparato(rs.getInt("pkaparato"));
                 a.setModelo(rs.getString("modelo"));
-                a.setFkcliente(rs.getInt("pkcliente"));
+                a.setFkcliente(rs.getInt("fkcliente"));
                 return a;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        }finally {
-            try{
-                if(conn != null){
+        } finally {
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
-                if(rs != null){
+                if (rs != null) {
                     rs.close();
                 }
             } catch (SQLException e) {
@@ -151,10 +156,10 @@ public class CRUDop {
      * given as parameter
      *
      * @param pkrepara
-     * @return  Repara object whose id is given as parameter
-     *          NULL if no such object was found
+     * @return Repara object whose id is given as parameter
+     * NULL if no such object was found
      */
-    public Repara buscaRepara(int pkrepara){
+    public Repara buscaRepara(int pkrepara) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection conn = null;
@@ -163,7 +168,7 @@ public class CRUDop {
             ps = conn.prepareStatement("Select * from repara where pkrepara = ?");
             ps.setInt(1, pkrepara);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Repara r = new Repara();
                 r.setPkrepara(rs.getInt("pkrepara"));
                 r.setFkaparato(rs.getInt("fkaparato"));
@@ -174,7 +179,7 @@ public class CRUDop {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         } finally {
-            try{
+            try {
                 if (conn != null) {
                     conn.close();
                 }
@@ -196,19 +201,19 @@ public class CRUDop {
      * Search for the Linearepara Object whose id is the one given as parameter
      *
      * @param pklinearepara
-     * @return  Linearepara object whose id is given as parameter
-     *          NULL if no such object was found
+     * @return Linearepara object whose id is given as parameter
+     * NULL if no such object was found
      */
-    public Linearepara buscaLinearepara(int pklinearepara){
+    public Linearepara buscaLinearepara(int pklinearepara) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection conn = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
             ps = conn.prepareStatement("Select * from linearepara where pkinea = ?");
             ps.setInt(1, pklinearepara);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Linearepara l = new Linearepara();
                 l.setPklinea(rs.getInt("pklinearepara"));
                 l.setFkrepara(rs.getInt("fkrepara"));
@@ -219,14 +224,14 @@ public class CRUDop {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         } finally {
-            try{
-                if(conn != null){
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
-                if (rs != null){
+                if (rs != null) {
                     rs.close();
                 }
             } catch (SQLException e) {
@@ -241,29 +246,31 @@ public class CRUDop {
      * Checks if the device whose id is given as parameter is already waiting for
      * reparation to be completed
      *
-     * @param pkAparato
-     * @return  TRUE if it has a pending reparation
-     *          FALSE if it's not waiting for any reparation
+     * @param aparato
+     * @return TRUE if it has a pending reparation
+     * FALSE if it's not waiting for any reparation
      */
-    public boolean isPendiente(int pkAparato){
+    public boolean isPendiente(Aparato aparato) {
+        int pkAparato = aparato.getPkaparato();
         Connection conn = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
             ps = conn.prepareStatement("Select pkrepara from repara where fkaparato = ?");
+            ps.setInt(1, pkAparato);
             rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 return true;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        } finally    {
-            try{
-                if(conn != null){
+        } finally {
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
                 rs.close();
@@ -278,31 +285,30 @@ public class CRUDop {
     /**
      * Inserts a new Cliente into the Cliente table
      *
-     * @param pkCliente
-     * @param nombre
+     * @param cliente
      */
-    public void insertToCliente(int pkCliente ,String nombre){
+    public void insertToCliente(Cliente cliente) {
+        String nombre = cliente.getNombre();
         Connection conn = null;
         PreparedStatement ps = null;
-        try{
+        try {
             conn = conexion.MySQLConexion();
-            ps = conn.prepareStatement("insert into Clientes (pkcliente,nombre) values (?,?)");
-            ps.setInt(1, pkCliente);
+            ps = conn.prepareStatement("insert into Clientes (nombre) values (?)");
             ps.setString(2, nombre);
-            if(ps.executeUpdate()>0){
+            if (ps.executeUpdate() > 0) {
                 System.out.println("New Client created.");
-            } else{
+            } else {
                 System.out.println("Client not created");
             }
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
         } finally {
-            try{
-                if(conn != null){
+            try {
+                if (conn != null) {
                     conn.close();
                 }
-                if(ps != null){
+                if (ps != null) {
                     ps.close();
                 }
             } catch (SQLException e) {
@@ -313,20 +319,25 @@ public class CRUDop {
 
     /**
      * Inserts a new Aparato into the Aparato Table
-     * @param pkAparato
-     * @param nombre
-     * @param fkCliente
+     *
+     * @param aparato
      */
-    public void insertToAparato(int pkAparato ,String nombre , int fkCliente){
-        if(this.buscaCliente(fkCliente) == null){
+    public void insertToAparato(Aparato aparato) {
+        int pkAparato = aparato.getPkaparato();
+        String nombre = aparato.getModelo();
+        int fkCliente = aparato.getFkcliente();
+        if (this.buscaCliente(fkCliente) == null) {
             System.out.println("The client does not exist");
         } else {
             PreparedStatement ps = null;
             Connection conn = null;
-            try{
+            try {
                 conn = conexion.MySQLConexion();
                 ps = conn.prepareStatement("Insert into aparato values (?,?,?)");
-                if(ps.executeUpdate()>0){
+                ps.setInt(1, pkAparato);
+                ps.setString(2, nombre);
+                ps.setInt(3, fkCliente);
+                if (ps.executeUpdate() > 0) {
                     System.out.println("New Aparato created.");
                 } else {
                     System.out.println("Aparato not created");
@@ -334,11 +345,11 @@ public class CRUDop {
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             } finally {
-                try{
-                    if(conn != null){
+                try {
+                    if (conn != null) {
                         conn.close();
                     }
-                    if(ps != null){
+                    if (ps != null) {
                         ps.close();
                     }
                 } catch (SQLException e) {
@@ -352,25 +363,26 @@ public class CRUDop {
     /**
      * Inserts a new Repara element into the Repara table
      *
-     * @param pkRepara
-     * @param fkaparato
-     * @param fecha_ini
-     * @param fecha_fin
+     * @param repara
      */
-    public void insertToRepara(int pkRepara, int fkaparato , LocalDate fecha_ini , LocalDate fecha_fin){
-        if(this.buscaAparato(fkaparato) == null){
+    public void insertToRepara(Repara repara) {
+        int pkRepara = repara.getPkrepara();
+        int fkaparato = repara.getFkaparato();
+        LocalDate fecha_ini = repara.getFechaIni();
+        LocalDate fecha_fin = repara.getFechaFin();
+        if (this.buscaAparato(fkaparato) == null) {
             System.out.println("The Aparato does not exist");
         } else {
             PreparedStatement ps = null;
             Connection conn = null;
-            try{
+            try {
                 conn = conexion.MySQLConexion();
                 ps = conn.prepareStatement("insert into repara values (?,?,?,?)");
                 ps.setInt(1, pkRepara);
                 ps.setInt(2, fkaparato);
                 ps.setDate(3, Date.valueOf(fecha_ini));
                 ps.setDate(4, Date.valueOf(fecha_fin));
-                if(ps.executeUpdate()>0){
+                if (ps.executeUpdate() > 0) {
                     System.out.println("New Repara created.");
                 } else {
                     System.out.println("Repara not created");
@@ -378,88 +390,8 @@ public class CRUDop {
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             } finally {
-                try{
-                    if(conn != null){
-                        conn.close();
-                    }
-                    if(ps != null){
-                        ps.close();
-                    }
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
-    }
-
-    /**
-     * Inserts a new Servicio into the servicio table
-     *
-     * @param pkservicio
-     * @param nombre
-     * @param precio
-     */
-    public void insertIntoServicio(int pkservicio , String nombre , BigDecimal precio){
-        Connection conn = null;
-        PreparedStatement ps = null;
-        try{
-            conn = conexion.MySQLConexion();
-            ps = conn.prepareStatement("Insert into servicio values (?,?,?)");
-            if(ps.executeUpdate()>0){
-                System.out.println("New Servicio created.");
-            } else {
-                System.out.println("Servicio not created");
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        } finally {
-            try {
-                if(conn != null){
-                    conn.close();
-                }
-                if(ps != null){
-                    ps.close();
-                }
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
-    }
-
-    /**
-     * Inserts a new lineaRepara into the linearepara table
-     *
-     * @param pklinea
-     * @param fkrepara
-     * @param fkservicio
-     * @param minutos
-     */
-    public void insertToLineaRepara(int pklinea ,int fkrepara , int fkservicio, int minutos){
-        if(buscaRepara(fkrepara) == null){
-            System.out.println("The repara does not exist");
-        } else if(buscaServicio(fkservicio) == null){
-            System.out.println("The servicio does not exist");
-        } else {
-            Connection conn = null;
-            PreparedStatement ps = null;
-            try{
-                conn = conexion.MySQLConexion();
-                ps = conn.prepareStatement("insert into linearepara values (?,?,?,?)");
-                ps.setInt(1, pklinea);
-                ps.setInt(2, fkrepara);
-                ps.setInt(3, fkservicio);
-                ps.setInt(4, minutos);
-                if(ps.executeUpdate()>0){
-                    System.out.println("New Linea repara created.");
-                } else {
-                    System.out.println("Linea repara not created");
-                }
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            } finally {
-                try{
-                    if(conn != null){
+                try {
+                    if (conn != null) {
                         conn.close();
                     }
                     if (ps != null) {
@@ -472,5 +404,156 @@ public class CRUDop {
         }
     }
 
+    /**
+     * Inserts a new Servicio into the servicio table
+     *
+     * @param servicio
+     */
+    public void insertIntoServicio(Servicio servicio) {
+        int pkservicio = servicio.getPkservicio();
+        String nombre = servicio.getNombre();
+        BigDecimal precio1 = servicio.getPrecio();
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = conexion.MySQLConexion();
+            ps = conn.prepareStatement("Insert into servicio values (?,?,?)");
+            ps.setInt(1, pkservicio);
+            ps.setString(2, nombre);
+            ps.setBigDecimal(3, precio1);
+            if (ps.executeUpdate() > 0) {
+                System.out.println("New Servicio created.");
+            } else {
+                System.out.println("Servicio not created");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
+    }
+
+    /**
+     * Inserts a new lineaRepara into the linearepara table
+     *
+     * @param linearepara
+     */
+    public void insertToLineaRepara(Linearepara linearepara) {
+        int pklinea = linearepara.getPklinea();
+        int fkrepara = linearepara.getFkrepara();
+        int fkservicio = linearepara.getFkservicio();
+        int minutos = linearepara.getMinutos();
+        if (buscaRepara(fkrepara) == null) {
+            System.out.println("The repara does not exist");
+        } else if (buscaServicio(fkservicio) == null) {
+            System.out.println("The servicio does not exist");
+        } else {
+            Connection conn = null;
+            PreparedStatement ps = null;
+            try {
+                conn = conexion.MySQLConexion();
+                ps = conn.prepareStatement("insert into linearepara values (?,?,?,?)");
+                ps.setInt(1, pklinea);
+                ps.setInt(2, fkrepara);
+                ps.setInt(3, fkservicio);
+                ps.setInt(4, minutos);
+                if (ps.executeUpdate() > 0) {
+                    System.out.println("New Linea repara created.");
+                } else {
+                    System.out.println("Linea repara not created");
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            } finally {
+                try {
+                    if (conn != null) {
+                        conn.close();
+                    }
+                    if (ps != null) {
+                        ps.close();
+                    }
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+    }
+
+    public void newReparacionTransaction(Cliente cliente, Aparato aparato,
+                                         Servicio servicio) {
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs;
+        Repara newRepara = new Repara();
+        Linearepara newLineaRepara = new Linearepara();
+        Scanner sc;
+        try {
+            sc = new Scanner(System.in);
+            //INICIAMOS TRANSACCION
+            conn = conexion.MySQLConexion();
+            conn.setAutoCommit(false);
+            if (!isPendiente(aparato)) {
+                System.out.println("Identificador de reparacion:");
+                int pkRepara = sc.nextInt();
+                sc.nextLine();
+                System.out.println("Fecha de inicio de reparacion(formato YYYYY/MM/DD):");
+                String fecha_inicio = sc.nextLine().trim();
+                System.out.println("Fecha de fin de reparacion(formato YYYYY/MM/DD):");
+                String fecha_fin = sc.nextLine().trim();
+                newRepara.setPkrepara(pkRepara);
+                newRepara.setFkaparato(aparato.getPkaparato());
+                newRepara.setFechaIni(LocalDate.parse(fecha_inicio));
+                newRepara.setFechaFin(LocalDate.parse(fecha_fin));
+                insertToRepara(newRepara);
+                System.out.println("IDENTIFICADOR DE LA LINEA:");
+                newLineaRepara.setPklinea(sc.nextInt());
+                sc.nextLine();
+                System.out.println("Minutos dedicados a la reparacion?");
+                newLineaRepara.setMinutos(sc.nextInt());
+                newLineaRepara.setFkrepara(newRepara.getPkrepara());
+                newLineaRepara.setFkservicio(servicio.getPkservicio());
+                insertToLineaRepara(newLineaRepara);
+            } else {
+                System.out.println("IDENTIFICADOR DE LA LINEA:");
+                newLineaRepara.setPklinea(sc.nextInt());
+                sc.nextLine();
+                System.out.println("Minutos dedicados a la reparacion?");
+                newLineaRepara.setMinutos(sc.nextInt());
+                newLineaRepara.setFkrepara(newRepara.getPkrepara());
+                newLineaRepara.setFkservicio(servicio.getPkservicio());
+                insertToLineaRepara(newLineaRepara);
+            }
+            conn.commit();
+        } catch (SQLException e) {
+            try {
+                conn.rollback();
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                }
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+    }
 }

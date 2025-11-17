@@ -38,4 +38,13 @@ public class Aparato {
     public void setFkcliente(Integer fkcliente) {
         this.fkcliente = fkcliente;
     }
+
+    @Override
+    public String toString() {
+        return "Aparato{" +
+                "pkaparato=" + pkaparato +
+                ", modelo='" + modelo + '\'' +
+                ", fkcliente=" + fkcliente +
+                '}';
+    }
 }

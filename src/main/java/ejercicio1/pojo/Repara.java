@@ -51,4 +51,14 @@ public class Repara {
     public void setFechaFin(LocalDate fechaFin) {
         this.fechaFin = fechaFin;
     }
+
+    @Override
+    public String toString() {
+        return "Repara{" +
+                "pkrepara=" + pkrepara +
+                ", fkaparato=" + fkaparato +
+                ", fechaIni=" + fechaIni +
+                ", fechaFin=" + fechaFin +
+                '}';
+    }
 }
