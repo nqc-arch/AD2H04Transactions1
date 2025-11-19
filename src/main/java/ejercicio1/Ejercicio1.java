@@ -1,11 +1,17 @@
 package ejercicio1;
 
+import ejercicio1.pojo.Aparato;
+import ejercicio1.pojo.Servicio;
+
 public class Ejercicio1 {
     public static void main(String[] args){
         CRUDop crud = new CRUDop();
 
-        System.out.println(crud.buscaAparato(100));
-        System.out.println(crud.buscaCliente(1));
-        System.out.println(crud.buscaServicio(1001));
+//        Aparato aparato = crud.buscaAparato(200);
+//        Servicio servicio = crud.buscaServicio(2002);
+
+//        crud.newReparacionTransaction(aparato, servicio);
+
+        crud.consultaReparaClientes();
     }
 }
